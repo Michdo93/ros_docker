@@ -1,0 +1,24 @@
+services:
+  ros_humble:
+    image: osrf/ros:humble-desktop-full
+    container_name: ros_humble_desktop_full
+    environment:
+      - DISPLAY=$DISPLAY
+      - QT_X11_NO_MITSHM=1
+      - XAUTHORITY=/tmp/.docker.xauth
+      - BASH_ENV=/ros_entrypoint.sh
+      - ROS_DOMAIN_ID=0
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /tmp/.docker.xauth:/tmp/.docker.xauth:rw
+      - $HOME/.Xauthority:/root/.Xauthority:rw
+      - ./volumes/g1_localization.rviz:/root/g1_localization.rviz:rw
+      - ./volumes/g1_nav2.rviz:/root/g1_nav2.rviz:rw
+    privileged: true
+    network_mode: "host"
+    devices:
+      - /dev/dri:/dev/dri  # GPU access for hardware acceleration
+    working_dir: /
+    stdin_open: true
+    tty: true
+    restart: unless-stopped

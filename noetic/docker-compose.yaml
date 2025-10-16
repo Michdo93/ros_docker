@@ -1,0 +1,26 @@
+services:
+  ros_noetic:
+    image: osrf/ros:noetic-desktop-full
+    container_name: ros_noetic_desktop_full
+    environment:
+      - DISPLAY=$DISPLAY
+      - QT_X11_NO_MITSHM=1
+      - XAUTHORITY=/tmp/.docker.xauth
+      - ROS_MASTER_URI=http://192.168.1.77:11311
+      - ROS_HOSTNAME=192.168.1.55
+      - BASH_ENV=/ros_entrypoint.sh
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /tmp/.docker.xauth:/tmp/.docker.xauth:rw
+      - $HOME/.Xauthority:/root/.Xauthority:rw
+      - ./volumes/mid360.rviz:/mid360.rviz
+      - ./volumes/loam_livox.rviz:/loam_livox.rviz
+      - ./volumes/loc_map_cur.rviz:/loc_map_cur.rviz
+    privileged: true
+    network_mode: "host"
+    devices:
+      - /dev/dri:/dev/dri  # GPU access for hardware acceleration
+    working_dir: /
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
